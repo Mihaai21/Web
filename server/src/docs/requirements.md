@@ -32,7 +32,7 @@ Starile `approved` si `rejected` sunt finale.
 ## Invariante
 
 1. Un utilizator nu poate avea doua analize cu acelasi nume (index unic in baza de date).
-2. Paginarea si filtrarea nu pierd si nu repeta vanzari.
+2. Fiecare vanzare apare o singura data in lista, indiferent de pagina sau de filtre.
 3. Calculul din Web Worker da acelasi rezultat ca pe firul principal.
 4. Starea unei analize se schimba doar dupa schema de mai sus, verificata pe server.
 
