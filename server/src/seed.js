@@ -60,7 +60,7 @@ async function adaugaVanzari(dataset, numar, an) {
 
 console.time('Durata seed');
 await sequelize.sync({ force: true }); 
-// Conturile de test: parolele vin din .env, in baza de date ajunge doar hash-ul
+
 await User.create({
   email: 'analist@test.ro',
   passwordhash: await bcrypt.hash(process.env.ANALYST_PASSWORD, 10),

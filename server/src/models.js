@@ -39,7 +39,14 @@ export const Record = sequelize.define('Record', {
     quantity:{type: DataTypes.INTEGER, allowNull: false, validate: {min: 1}},
     unitPrice:{type: DataTypes.FLOAT, allowNull: false},
     amount:{type: DataTypes.FLOAT, allowNull: false},},
-    {timestamps: false});
+     {
+    timestamps: false,
+    indexes: [
+      { name: 'idx_records_data', fields: ['DatasetId', 'date'] },
+      { name: 'idx_records_suma', fields: ['DatasetId', 'amount'] },
+      { name: 'idx_records_filtre', fields: ['DatasetId', 'region', 'category', 'date'] },
+    ],
+});
 
    export const Analysis = sequelize.define('Analysis', {
   name: { type: DataTypes.STRING, allowNull: false },

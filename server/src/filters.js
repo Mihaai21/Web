@@ -1,6 +1,6 @@
 import { Op } from 'sequelize';
 
-const COLOANE_SORTARE = ['date', 'region', 'category', 'product', 'quantity', 'unitPrice', 'amount'];
+const COLOANE_SORTARE = ['date', 'amount'];
 const LIMITA_MAXIMA = 200;
 
 
