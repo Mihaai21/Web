@@ -20,6 +20,17 @@ export function autentificat(req, res, next) {
     }
     next();
 }
+
+
+export function doarRol(rol) {
+  return (req, res, next) => {
+    if (req.user.role !== rol) {
+      return res.status(403).json({ error: 'Nu ai dreptul sa faci aceasta operatie' });
+    }
+    next();
+  };
+}
+
 export const authRouter = express.Router();
 
 authRouter.post('/login', async (req, res) => {

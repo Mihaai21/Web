@@ -2,6 +2,7 @@ import express from 'express';
 import { sequelize } from './models.js';    
 import cookieParser from 'cookie-parser';
 import { authRouter } from './auth.js';
+import { datasetsRouter } from './datasets.js';
 
 const app = express();
 const port = 3001;
@@ -15,7 +16,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRouter);
-
+app.use('/api/datasets', datasetsRouter);
 app.use((err, req, res, next) => {
   const status = err.status ?? 500;
   if (status === 500) console.error(err);
