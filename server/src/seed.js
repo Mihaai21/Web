@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import {sequelize, Dataset, Record, User, Analysis} from './models.js';
 
 let seed=12345;
@@ -59,6 +60,17 @@ async function adaugaVanzari(dataset, numar, an) {
 
 console.time('Durata seed');
 await sequelize.sync({ force: true }); 
+// Conturile de test: parolele vin din .env, in baza de date ajunge doar hash-ul
+await User.create({
+  email: 'analist@test.ro',
+  passwordhash: await bcrypt.hash(process.env.ANALYST_PASSWORD, 10),
+  role: 'analyst',
+});
+await User.create({
+  email: 'admin@test.ro',
+  passwordhash: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10),
+  role: 'admin',
+});
 
 const principal = await Dataset.create({
   name: 'Vanzari retail 2025',
