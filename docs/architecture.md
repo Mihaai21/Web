@@ -1,11 +1,11 @@
 # Arhitectura
 
 ## Schita
-
+`````````````````````````````````````````````````````````````````````````````
 Browser (React) -> API (Express) -> Sequelize -> SQLite
                         |
                         +-> simulator curs valutar
-
+`````````````````````````````````````````````````````````````````````````````
 Interfata si API-ul sunt servite de la aceeasi adresa, deci nu este nevoie de CORS.
 
 ## Schema bazei de date
@@ -58,7 +58,7 @@ Toate erorile au forma `{ "error": "mesaj" }`.
 
 ## Securitate
 
-Parolele se pastreaza criptate (hash bcrypt). Dupa autentificare, serverul trimite
+Parolele se pastreaza doar ca hash (bcrypt). Dupa autentificare, serverul trimite
 un token JWT intr-un cookie `httpOnly`, pe care codul JavaScript din pagina nu il poate citi.
 
 ## Sarcina estimata
