@@ -4,7 +4,7 @@ import cookieParser from 'cookie-parser';
 import { authRouter } from './auth.js';
 import { datasetsRouter } from './datasets.js';
 import { analysesRouter } from './analyses.js';
-
+import { exchangeRouter } from './exchange.js';
 
 const app = express();
 const port = 3001;
@@ -20,6 +20,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRouter);
 app.use('/api/datasets', datasetsRouter);
 app.use('/api/analyses', analysesRouter);
+app.use('/api/exchange-rate', exchangeRouter);
 app.use((err, req, res, next) => {
   // Daca raspunsul a inceput deja (la export), nu mai putem trimite JSON
   if (res.headersSent) return next(err);

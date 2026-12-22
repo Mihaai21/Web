@@ -56,6 +56,14 @@ Toate erorile au forma `{ "error": "mesaj" }`.
 - 409: conflict (nume duplicat, stare nepermisa)
 - 503: serviciul extern nu raspunde
 
+## Serviciul extern de curs valutar
+
+Contract: `GET {EXCHANGE_URL}` raspunde cu `{ "currency": "EUR", "rate": 5.1 }`,
+unde `rate` arata cati lei costa un euro. Folosim un simulator local, pe portul 4000.
+
+Asteptam cel mult 2 secunde. Daca serviciul nu raspunde sau trimite date gresite,
+API-ul intoarce 503, iar restul aplicatiei functioneaza normal, cu sumele in lei.
+
 ## Securitate
 
 Parolele se pastreaza doar ca hash (bcrypt). Dupa autentificare, serverul trimite
