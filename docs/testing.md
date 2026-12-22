@@ -46,3 +46,16 @@ Pe Mac sau Linux trebuie instalat Microsoft Edge sau schimbat `channel` in `play
 ## Incarcare
 
 Din folderul `server`: `npm run load`. Rezultatele sunt in `docs/capacity.md`.
+
+## Lacune si riscuri
+
+| Ce nu este testat suficient | Risc |
+|---|---|
+| ecranele React nu au teste proprii, doar cele 4 teste E2E | o eroare de afisare poate trece neobservata |
+| E2E nu verifica exportul, respingerea unei analize si publicarea unui set | rutele au teste pe server, dar butoanele nu |
+| E2E ruleaza doar in Edge | alte browsere se pot comporta diferit |
+| erorile neprevazute (500) nu sunt provocate in teste | mesajul generic este verificat doar prin citirea codului |
+| numarul de incercari de login nu este limitat | parolele pot fi ghicite prin incercari repetate |
+| cookie-ul nu are optiunea `secure` | pe internet, aplicatia ar trebui pornita doar prin HTTPS, cu optiunea activa |
+
+Coverage-ul arata ce cod a rulat, nu ca rezultatul este corect. De aceea testam explicit invariantele.

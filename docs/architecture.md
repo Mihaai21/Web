@@ -7,6 +7,8 @@ Browser (React) -> API (Express) -> Sequelize -> SQLite
                         +-> simulator curs valutar
 `````````````````````````````````````````````````````````````````````````````
 Interfata si API-ul sunt servite de la aceeasi adresa, deci nu este nevoie de CORS.
+In dezvoltare, Vite trimite cererile `/api` catre server. In productie, Express trimite si
+interfata construita, din `client/dist`.
 
 ## Schema bazei de date
 
@@ -58,7 +60,7 @@ Toate erorile au forma `{ "error": "mesaj" }`.
 
 ## Serviciul extern de curs valutar
 
-Contract: `GET {EXCHANGE_URL}` raspunde cu `{ "currency": "EUR", "rate": 5.3488 }`,npm.cmd test
+Contract: `GET {EXCHANGE_URL}` raspunde cu `{ "currency": "EUR", "rate": 5.3488 }`,
 unde `rate` arata cati lei costa un euro. Folosim un simulator local, pe portul 4000.
 
 Asteptam cel mult 2 secunde. Daca serviciul nu raspunde sau trimite date gresite,
@@ -67,7 +69,11 @@ API-ul intoarce 503, iar restul aplicatiei functioneaza normal, cu sumele in lei
 ## Securitate
 
 Parolele se pastreaza doar ca hash (bcrypt). Dupa autentificare, serverul trimite
-un token JWT intr-un cookie `httpOnly`, pe care codul JavaScript din pagina nu il poate citi.
+un token JWT intr-un cookie `httpOnly`, pe care codul JavaScript din pagina nu il poate citi. Cookie-ul este si `sameSite: strict`,
+deci alte site-uri nu pot trimite cereri in numele utilizatorului.
+
+Drepturile se verifica pe server la fiecare cerere. Sequelize parametrizeaza interogarile.
+Secretele stau in `.env`, care nu ajunge in Git.
 
 ## Sarcina estimata
 
