@@ -2,6 +2,7 @@ import express from 'express';
 import { Dataset, Record } from './models.js';
 import { autentificat, doarRol } from './auth.js';
 import { citesteFiltre, citestePaginare } from './filters.js';
+import { col, fn } from 'sequelize';
 
 export const datasetsRouter = express.Router();
 
@@ -28,8 +29,7 @@ datasetsRouter.patch('/:id', doarRol('admin'), async (req, res) => {
   await set.update({ published });
   res.json(set);
 });
-// Middleware: gaseste setul si verifica daca utilizatorul il poate vedea
-// Pentru analist, un set nepublicat pare ca nu exista (404)
+
 async function gasesteSet(req, res, next) {
   const set = await Dataset.findByPk(req.params.id);
   const areVoie = set && (set.published || req.user.role === 'admin');
@@ -57,4 +57,69 @@ datasetsRouter.get('/:id/records', gasesteSet, async (req, res) => {
   });
 
   res.json({ records: rows, total: count, page, limit, pages: Math.ceil(count / limit) });
+});
+
+const GRUPARI = {
+  region: col('region'),
+  category: col('category'),
+  month: fn('substr', col('date'), 1, 7),
+};
+
+datasetsRouter.get('/:id/summary', gasesteSet, async (req, res) => {
+  const filtre = citesteFiltre(req.query);
+  if (filtre.eroare) return res.status(400).json({ error: filtre.eroare });
+
+  const groupBy = req.query.groupBy ?? 'month';
+  if (!Object.hasOwn(GRUPARI, groupBy)) {
+    return res.status(400).json({ error: 'groupBy trebuie sa fie region, category sau month' });
+  }
+
+  const grupuri = await Record.findAll({
+    where: { ...filtre.where, DatasetId: req.dataset.id },
+    attributes: [
+      [GRUPARI[groupBy], 'grup'],
+      [fn('COUNT', col('id')), 'numar'],
+      [fn('ROUND', fn('SUM', col('amount')), 2), 'suma'],
+    ],
+    group: ['grup'],
+    order: [['grup', 'ASC']],
+    raw: true,
+  });
+  res.json({ groupBy, grupuri });
+});
+
+const COLOANE_CSV = ['date', 'region', 'category', 'product', 'quantity', 'unitPrice', 'amount'];
+const LOT_EXPORT = 5000;
+
+function randCsv(valori) {
+  return valori.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(',') + '\n';
+}
+
+datasetsRouter.get('/:id/export', gasesteSet, async (req, res) => {
+  const filtre = citesteFiltre(req.query);
+  if (filtre.eroare) return res.status(400).json({ error: filtre.eroare });
+
+  const paginare = citestePaginare(req.query);
+  if (paginare.eroare) return res.status(400).json({ error: paginare.eroare });
+
+  res.attachment('vanzari.csv'); 
+  res.write(randCsv(COLOANE_CSV));
+
+  let offset = 0;
+  let randuri;
+  do {
+    randuri = await Record.findAll({
+      where: { ...filtre.where, DatasetId: req.dataset.id },
+      order: [[paginare.sort, paginare.order], ['id', 'ASC']],
+      limit: LOT_EXPORT,
+      offset,
+      raw: true,
+    });
+    for (const rand of randuri) {
+      res.write(randCsv(COLOANE_CSV.map((coloana) => rand[coloana])));
+    }
+    offset += LOT_EXPORT;
+  } while (randuri.length === LOT_EXPORT && !res.destroyed);
+
+  res.end();
 });

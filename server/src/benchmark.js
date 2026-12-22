@@ -1,9 +1,8 @@
 import { sequelize, Record } from './models.js';
 
-const INDEXURI = ['idx_records_data', 'idx_records_suma', 'idx_records_filtre'];
+const INDEXURI = ['idx_records_data', 'idx_records_suma', 'idx_records_filtre', 'idx_records_totaluri'];
 const REPETARI = 20;
 
-// Aceleasi interogari pe care le face ruta /records
 const interogari = {
   'Prima pagina, sortata dupa data': {
     where: { DatasetId: 1 },

@@ -45,6 +45,7 @@ export const Record = sequelize.define('Record', {
       { name: 'idx_records_data', fields: ['DatasetId', 'date'] },
       { name: 'idx_records_suma', fields: ['DatasetId', 'amount'] },
       { name: 'idx_records_filtre', fields: ['DatasetId', 'region', 'category', 'date'] },
+            { name: 'idx_records_totaluri', fields: ['DatasetId', 'region', 'category', 'date', 'amount'] },
     ],
 });
 

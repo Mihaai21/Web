@@ -5,6 +5,7 @@ import { authRouter } from './auth.js';
 import { datasetsRouter } from './datasets.js';
 import { analysesRouter } from './analyses.js';
 
+
 const app = express();
 const port = 3001;
 
@@ -20,6 +21,8 @@ app.use('/api/auth', authRouter);
 app.use('/api/datasets', datasetsRouter);
 app.use('/api/analyses', analysesRouter);
 app.use((err, req, res, next) => {
+  // Daca raspunsul a inceput deja (la export), nu mai putem trimite JSON
+  if (res.headersSent) return next(err);
   const status = err.status ?? 500;
   if (status === 500) console.error(err);
   res.status(status).json({ error: status === 500 ? 'Eroare interna' : 'Cerere invalida' });

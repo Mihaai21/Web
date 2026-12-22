@@ -32,6 +32,7 @@ Mediu: AMD Ryzen 7 7435HS, 16 GB RAM, Windows 11, Node.js 24, SQLite 3.52.
 | idx_records_data | DatasetId, date | lista sortata dupa data, filtrul pe perioada |
 | idx_records_suma | DatasetId, amount | sortarea dupa suma |
 | idx_records_filtre | DatasetId, region, category, date | filtrele pe regiune si categorie |
+| idx_records_totaluri | DatasetId, region, category, date, amount | totalurile pentru grafic, fara a citi tabelul |
 
 ## Paginare corecta
 
@@ -40,8 +41,7 @@ aceeasi, deci fiecare vanzare apare o singura data.
 
 ## Limite
 
-- Indexurile maresc baza de date de la aproximativ 6,5 MB la 14 MB.
-- Un index nepotrivit poate incetini: sortarea dupa cantitate, fara index propriu, a crescut
-  de la aproximativ 13 ms la 270 ms. De aceea permitem sortarea doar dupa data si suma.
+- Indexurile maresc baza de date de la aproximativ 6,5 MB la 19 MB.
+- Un index nepotrivit poate incetini: sortarea dupa cantitate, fara index propriu, a crescut de la aproximativ 13 ms la 270 ms. De aceea permitem sortarea doar dupa data si suma.
 - Sortarea dupa suma impreuna cu filtre care gasesc putine vanzari poate ajunge la 280 ms.
 - Paginile indepartate raman mai lente decat prima.
