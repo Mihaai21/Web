@@ -10,3 +10,14 @@
 | Incarcare | k6 | 5, 20 si 50 de utilizatori |
 
 Tinta de coverage pe server: minimum 70% instructiuni si 60% ramuri.
+
+
+## Rezultate pe server
+
+Din folderul `server`: `npm test` ruleaza testele, `npm run coverage` masoara si acoperirea.
+
+- 40 de teste, toate trecute.
+- Coverage: 97,83% instructiuni si 91,27% ramuri.
+
+Nu masuram scripturile pornite de mana: `index.js`, `seed.js`, `benchmark.js`
+si `simulatorValutar.js`.
