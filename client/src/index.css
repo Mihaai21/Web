@@ -14,6 +14,11 @@ h1 {
   font-size: 1.5rem;
 }
 
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
 header {
   display: flex;
   flex-wrap: wrap; 
@@ -31,10 +36,11 @@ nav {
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
 }
+
 
 button,
 input,
@@ -70,6 +76,11 @@ button.activ,
   border-radius: 8px;
 }
 
+section.card {
+  margin-bottom: 16px;
+}
+
+/* Login */
 .login {
   display: grid;
   gap: 16px;
@@ -82,9 +93,14 @@ button.activ,
   gap: 4px;
 }
 
+/* Mesaje */
 .eroare {
   margin: 0;
   color: #b91c1c;
+}
+
+p.eroare {
+  margin-bottom: 16px;
 }
 
 .mesaj {
@@ -92,10 +108,124 @@ button.activ,
   text-align: center;
 }
 
+.filtre {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.filtre label {
+  display: grid;
+  gap: 4px;
+}
+
+.bifa {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.titlu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.titlu h2 {
+  margin-right: auto;
+}
+
+.grafic {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafic li {
+  display: grid;
+  grid-template-columns: 100px 1fr 150px;
+  align-items: center;
+  gap: 12px;
+}
+
+.bara {
+  height: 16px;
+  background: #1d4ed8;
+  border-radius: 0 4px 4px 0;
+}
+
+.numar {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabel */
+.tabel {
+  overflow-x: auto; 
+}
+
+.se-incarca {
+  opacity: 0.5;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #e4e8ec;
+}
+
+th.numar,
+td.numar {
+  text-align: right;
+}
+
+.paginare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Fiecare camp ramane in coloana lui */
+.filtre select,
+.filtre input {
+  width: 100%;
+}
+
+.salvare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.actiuni button + button {
+  margin-left: 8px;
+}
 
 @media (max-width: 600px) {
   header,
   main {
     padding: 12px;
+  }
+
+  .grafic li {
+    grid-template-columns: 80px 1fr 120px;
+    gap: 8px;
+    font-size: 0.85rem;
   }
 }
