@@ -17,7 +17,7 @@ describe('catalog si roluri', () => {
   });
 
   it('un set ascuns pare inexistent pentru analist', async () => {
-    for (const ruta of ['records', 'summary', 'export']) {
+    for (const ruta of ['records', 'summary', 'export', 'amounts']) {
       await ana.get(`/api/datasets/2/${ruta}`).expect(404);
     }
     await admin.get('/api/datasets/2/records').expect(200);
@@ -54,7 +54,7 @@ describe('lista de vanzari', () => {
   });
 
   it('parametri gresiti: 400', async () => {
-    for (const ruta of ['records?page=0', 'records?from=ieri', 'summary?groupBy=parola', 'summary?from=ieri', 'export?sort=parola', 'export?from=ieri']) {
+    for (const ruta of ['records?page=0', 'records?from=ieri', 'summary?groupBy=parola', 'summary?from=ieri', 'export?sort=parola', 'export?from=ieri', 'amounts?from=ieri']) {
       await ana.get(`/api/datasets/1/${ruta}`).expect(400);
     }
   });
@@ -75,5 +75,11 @@ describe('totaluri si export', () => {
     const linii = res.text.trim().split('\n');
     expect(linii[0]).toBe('"date","region","category","product","quantity","unitPrice","amount"');
     expect(linii).toHaveLength(61); 
+  });
+
+  it('sumele pentru calculul din browser respecta filtrele', async () => {
+    const { body } = await ana.get('/api/datasets/1/amounts?region=Cluj');
+    expect(body).toHaveLength(60);
+    expect(body.every((suma) => suma === 10)).toBe(true);
   });
 });

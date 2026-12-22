@@ -123,3 +123,16 @@ datasetsRouter.get('/:id/export', gasesteSet, async (req, res) => {
 
   res.end();
 });
+
+datasetsRouter.get('/:id/amounts', gasesteSet, async (req, res) => {
+  const filtre = citesteFiltre(req.query);
+  if (filtre.eroare) return res.status(400).json({ error: filtre.eroare });
+
+  const randuri = await Record.findAll({
+    where: { ...filtre.where, DatasetId: req.dataset.id },
+    attributes: ['amount'],
+    order: [['id', 'ASC']],
+    raw: true,
+  });
+  res.json(randuri.map((rand) => rand.amount));
+});

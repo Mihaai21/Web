@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Grafic } from './Grafic.jsx';
 import { useApi } from './useApi.js';
+import { Incredere } from './Incredere.jsx';
 import { SalveazaAnaliza } from './SalveazaAnaliza.jsx';
 
 const REGIUNI = ['Brasov', 'Bucuresti', 'Cluj', 'Constanta', 'Iasi', 'Timisoara'];
@@ -111,6 +112,8 @@ export function Explorare({ user, analiza }) {
           <Grafic grupuri={totaluri.date.grupuri} formatSuma={formatSuma} />
         </section>
       )}
+
+      <Incredere key={`${setId}?${parametri}`} cale={`${baza}/amounts?${parametri}`} formatSuma={formatSuma} />
 
       {vanzari.date && (
         <section className="card">

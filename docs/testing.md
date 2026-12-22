@@ -16,8 +16,14 @@ Tinta de coverage pe server: minimum 70% instructiuni si 60% ramuri.
 
 Din folderul `server`: `npm test` ruleaza testele, `npm run coverage` masoara si acoperirea.
 
-- 40 de teste, toate trecute.
-- Coverage: 97,83% instructiuni si 91,27% ramuri.
+- 41 de teste, toate trecute.
+- Coverage: 97,89% instructiuni si 91,39% ramuri.
 
 Nu masuram scripturile pornite de mana: `index.js`, `seed.js`, `benchmark.js`
 si `simulatorValutar.js`.
+
+## Rezultate pe client
+
+Din folderul `client`: `npm test` ruleaza cele 3 teste ale calculului din `bootstrap.js`, toate trecute.
+Ele verifica si ca aceleasi date dau exact acelasi rezultat. Comparatia dintre firul principal
+si Web Worker am facut-o in browser; rezultatele sunt in `docs/packages/wrk.md`.
