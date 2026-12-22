@@ -51,7 +51,7 @@ datasetsRouter.get('/:id/records', gasesteSet, async (req, res) => {
   const { page, limit, sort, order } = paginare;
   const { rows, count } = await Record.findAndCountAll({
     where: { ...filtre.where, DatasetId: req.dataset.id },
-    order: [[sort, order], ['id', 'ASC']],
+    order: [[sort, order], ['id', order]],
     limit,
     offset: (page - 1) * limit,
   });
@@ -110,7 +110,7 @@ datasetsRouter.get('/:id/export', gasesteSet, async (req, res) => {
   do {
     randuri = await Record.findAll({
       where: { ...filtre.where, DatasetId: req.dataset.id },
-      order: [[paginare.sort, paginare.order], ['id', 'ASC']],
+      order: [[paginare.sort, paginare.order], ['id', paginare.order]],
       limit: LOT_EXPORT,
       offset,
       raw: true,

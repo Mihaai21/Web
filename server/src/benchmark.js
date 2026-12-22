@@ -22,7 +22,7 @@ const interogari = {
   },
   'Sortare dupa suma': {
     where: { DatasetId: 1 },
-    order: [['amount', 'DESC'], ['id', 'ASC']],
+    order: [['amount', 'DESC'], ['id', 'DESC']],
     limit: 50,
   },
 };

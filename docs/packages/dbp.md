@@ -39,6 +39,10 @@ Mediu: AMD Ryzen 7 7435HS, 16 GB RAM, Windows 11, Node.js 24, SQLite 3.52.
 Sortam dupa coloana aleasa si apoi dupa `id`, care este unic. Ordinea este mereu
 aceeasi, deci fiecare vanzare apare o singura data.
 
+`id` se sorteaza in aceeasi directie cu coloana aleasa. Cu directii diferite, SQLite nu putea
+citi direct din index, iar o pagina din mijloc dura aproximativ 150-160 ms. Problema a aparut la testul
+de incarcare; efectul corecturii este in `docs/capacity.md`.
+
 ## Limite
 
 - Indexurile maresc baza de date de la aproximativ 6,5 MB la 19 MB.
