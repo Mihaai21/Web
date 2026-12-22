@@ -58,7 +58,7 @@ Toate erorile au forma `{ "error": "mesaj" }`.
 
 ## Serviciul extern de curs valutar
 
-Contract: `GET {EXCHANGE_URL}` raspunde cu `{ "currency": "EUR", "rate": 5.1 }`,
+Contract: `GET {EXCHANGE_URL}` raspunde cu `{ "currency": "EUR", "rate": 5.3488 }`,npm.cmd test
 unde `rate` arata cati lei costa un euro. Folosim un simulator local, pe portul 4000.
 
 Asteptam cel mult 2 secunde. Daca serviciul nu raspunde sau trimite date gresite,
